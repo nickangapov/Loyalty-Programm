@@ -1,20 +1,52 @@
+
+# Dependencies
 node_modules/
+jspm_packages/
+bower_components/
+
+# Build output
 dist/
 dist-module/
 dist-apps/
+build/
+.next/
+out/
+.nuxt/
+.output/
 .netlify/
+.vite/
+
+# Project-specific files
 docs/screen-references/
 src/loyalty/
 .sites-*.tgz
 *.zip
-.env
-.env.bff
-.env.local
-.env.*.local
-*.log
-.DS_Store
+sigma-loyalty-netlify*.html
+
+# Environment variables
 .env
 .env.*
+!.env.example
+.env.bff
 
-# Generated delivery artifact
-sigma-loyalty-netlify*.html
+# Logs and caches
+logs/
+*.log
+.npm/
+.cache/
+.parcel-cache/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+
+# GitLab and editor artifacts
+.vscode-test/
+
+# Other generated files
+*.pid
+*.seed
+*.tgz
+
