@@ -1,0 +1,33 @@
+.error__block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.error__message {
+    font-family: 'Golos', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.error__btn {
+    background-color: #487BFE;
+    color: ghostwhite;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    border-radius: 8px;
+    border: none;
+    padding: 8px;
+    max-width: 60%;
+    transition: all 0.3s ease;
+}
+
+.error__btn:hover {
+    background-color: #416FE6;
+}
+
+.error__btn:active {
+    background-color: #3559B7;
+}

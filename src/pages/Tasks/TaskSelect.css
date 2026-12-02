@@ -1,0 +1,10 @@
+.select {
+    max-width: 260px;
+    width: 100%;
+    border: 1px solid #E2E3E6;
+    border-radius: 8px;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: #767A7F;
+    padding: 0 12px;
+}

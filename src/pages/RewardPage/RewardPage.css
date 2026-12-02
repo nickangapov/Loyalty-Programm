@@ -1,0 +1,101 @@
+.reward__page-block {
+    margin-top: 20px;
+    background-color: #fff;
+    border-radius: 20px;
+}
+
+.reward__page-characteristics {
+    display: flex;
+    gap: 36px;
+    padding: 36px;
+    font-family: 'Golos', sans-serif;
+}
+
+.reward__description {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.reward__tag {
+    background-color: #EDF2FF;
+    padding: 4px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #487BFE;
+}
+
+.reward__tag:not(:last-child) {
+    margin-right: 8px;
+}
+
+.tag__icon {
+    margin-right: 5px;
+}
+
+.reward__page-deskr,
+.reward__page-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.reward__name, 
+.reward__text,
+.reward__cost,
+.reward__dostupnost,
+.reward__artikul {
+    margin: 0;
+}
+
+.reward__cost,
+.reward__dostupnost,
+.reward__artikul {
+    color: #767A7F;
+}
+
+.reward__btn {
+    width: 100%;
+    background-color: #487BFE;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    color: snow;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.34s ease;
+}
+
+.reward__btn:hover {
+    background-color: #416FE6;
+}
+
+.reward__btn:focus {
+    background-color: #416FE6;
+}
+
+.reward__btn:active {
+    background-color: #3559B7;
+}
+
+.reward__btn:disabled {
+    background-color: #89A2E4;
+    cursor: not-allowed;
+}
+
+.reward__tabs {
+    padding: 20px;
+}
+
+.reward__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart__btns {
+    display: flex;
+    gap: 20px;
+}

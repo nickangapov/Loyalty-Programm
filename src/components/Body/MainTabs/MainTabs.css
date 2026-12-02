@@ -1,0 +1,54 @@
+.tabs__btns {
+    display: flex;
+    flex: 0 0 auto;
+    background-color: #ECEEF4;
+    padding: 4px;
+    border-radius: 12px;
+    min-height: 44px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.tab__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #767A7F;
+    cursor: pointer;
+}
+
+.tab__btn.active {
+    color: #487BFE;
+    background-color: #fff;
+}
+
+.tab__btn--icon {
+    position: relative;
+    flex: 0 0 64px;
+}
+
+.tab__btn--icon.active {
+    position: relative;
+    color: #487BFE;
+    background-color: #fff;
+}
+
+.cart__length {
+    position: absolute;
+    top: 1px;
+    right: 15px;
+    font-family: 'Golos', sans-serif;
+    font-size: 11px;
+    color: black;
+    background-color: gold;
+    padding: 3px 6px;
+    border-radius: 50%;
+}

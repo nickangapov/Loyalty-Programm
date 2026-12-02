@@ -1,0 +1,237 @@
+:root {
+    --blue-main: #487BFE;
+    --blue-on-hover: #416FE6;
+    --blue-on-active: #3559B7;
+    --blue-disabled: #A9B6D7;
+}
+
+.rewards__title {
+    font-family: 'Golos', sans-serif;
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+.rewards__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+/* .rewards__item {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 20px 20px 20px;
+    max-width: 230px;
+} */
+
+.rewards__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+}
+
+.rewards__header-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.add__btn {
+    padding: 10px;
+    background-color: #D1DEFF;
+    color: #487BFE;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.add__btn:hover,
+.add__btn:focus {
+    background-color: #aec5ff;
+    color: #487BFE;
+}
+
+.add__btn:active {
+    background-color: #487BFE;
+    color: snow;
+}
+
+.rewards__item {
+    position: relative;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 254px;
+}
+
+.reward__favorite {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 25px;
+    height: 23px;
+    color: #487BFE;
+    cursor: pointer;
+}
+
+.reward__favorite--active {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 25px;
+    height: 23px;
+    color: #487BFE;
+    fill: var(--blue-main);
+    cursor: pointer;
+}
+
+.reward__availability {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-family: 'Golos', sans-serif;
+    font-size: 12px;
+    padding: 0 8px;
+    background: #F4C84E;
+    border-radius: 4px;
+}
+
+.reward__name {
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    margin: 0;
+    margin-top: 10px;
+    margin-bottom: 14px;
+}
+
+.reward__descr {
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: gray;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    margin: 0;
+    margin-bottom: 14px;
+}
+
+.rewards__item img {
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: 9px;
+}
+
+.reward__price {
+    margin-top: 8px;
+    margin-bottom: 10px;
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--blue-main);
+}
+
+.reward__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.reward__more-btn {
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    color: var(--blue-main);
+    text-decoration: underline;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.notfound {
+    margin-top: 45px;
+    font-family: 'Golos', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.reward__link {
+    display: inline;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.rewards__btn {
+    background-color: var(--blue-main);
+    color: snow;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    border: none;
+    border-radius: 7px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rewards__btn:disabled {
+    background-color: var(--blue-disabled);
+}
+
+.rewards__btn:hover {
+    background-color: var(--blue-on-hover);
+}
+
+.rewards__btn:active {
+    background-color: var(--blue-on-active);
+}
+
+.quantity__kontrol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+.quantity__btn {
+    background-color: var(--blue-main);
+    color: whitesmoke;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.42s ease;
+}
+
+.quantity__btn:hover {
+    background-color: var(--blue-on-hover);
+}
+
+.quantity__btn:focus {
+    background-color: var(--blue-on-hover);
+}
+
+.quantity__btn:active {
+    background-color: var(--blue-on-active);
+}
+
+.reward__quantity {
+    font-family: 'Golos', sans-serif;
+    font-size: 17px;
+}

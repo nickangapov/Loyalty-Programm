@@ -1,0 +1,78 @@
+.balance__block {
+    background: #ffffff;
+    padding: 16px 20px;
+    border-radius: 15px;
+    width: 100%;
+}
+
+.balance__count {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+samp {
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: #767A7F;
+}
+
+i {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    color: #767A7F;
+    border: 1px solid #767A7F;
+    border-radius: 50%;
+}
+
+.balance__price {
+    font-family: 'Golos', sans-serif;
+    font-size: 77px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.balance__points {
+    font-family: 'Golos', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.balance__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: #EDF2FF;
+    padding: 8px 0;
+    border-radius: 8px;
+    border: none;
+    width: 100%;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    color: #487BFE;
+    white-space: nowrap;
+    margin-top: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.balance__btn:hover {
+    background-color: #D1DEFF;
+}
+
+.balance__btn:focus {
+    background-color: #D1DEFF;
+}
+
+.balance__btn:active {
+    background-color: #487BFE;
+    color: ghostwhite;
+}

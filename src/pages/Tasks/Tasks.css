@@ -1,0 +1,127 @@
+.tasks__filters {
+    display: flex;
+    gap: 20px;
+}
+
+.tasks__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style-type: none;
+    padding: 0;
+    font-family: 'Golos', sans-serif;
+}
+
+.task__link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-decoration: none;
+    color: black;
+}
+
+.tasks__item {
+    position: relative;
+    background: white;
+    border-radius: 15px;
+    max-width: 390px;
+    width: 100%;
+    padding: 20px;
+}
+
+.tasks__category {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    border-radius: 4px;
+    background-color: #F4C84E;
+    color: black;
+    font-size: 11px;
+    margin: 0;
+    padding: 0 8px;
+}
+
+.tasks__name {
+    margin: 0;
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    color: black;
+}
+
+.tasks__text {
+    font-size: 14px;
+    color: gray;
+    margin: 0;
+}
+
+.tasks__bonus {
+    font-weight: 700;
+    color: green;
+    margin: 0;
+    margin-top: 14px;
+}
+
+.tasks__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.tasks__btn {
+    display: flex;
+    justify-content: center;
+    background-color: #EDF2FF;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    color: #487BFE;
+    padding: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tasks__btn:hover {
+    background-color: #D1DEFF;
+}
+
+.tasks__btn:focus {
+    background-color: #D1DEFF;
+}
+
+.tasks__btn:active {
+    background-color: #487BFE;
+    color: ghostwhite;
+}
+
+.tasks__btnActive {
+    background-color: #487BFE;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: snow;
+    padding: 9px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tasks__btnActive:hover {
+    background-color: #416FE6;
+}
+
+.tasks__btnActive:focus {
+    background-color: #416FE6;
+}
+
+.tasks__btnActive:active {
+    background-color: #3559B7;
+}
+
+.tasks__btnActive:disabled {
+    background-color: #89A2E4;
+    cursor: no-drop;
+}

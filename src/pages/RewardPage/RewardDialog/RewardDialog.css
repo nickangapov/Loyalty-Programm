@@ -1,0 +1,128 @@
+.dialog {
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog__kontent {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background-color: #fff;
+    max-width: 790px;
+    width: 100%;
+    max-height: 475px;
+    height: 100%;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.dialog__header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.dialog__title {
+    font-size: 18px;
+    margin: 0;
+}
+
+.dialog__close {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.dialog__text {
+    margin: 0;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.dialog__reward {
+    font-size: 16px;
+    color: black;
+}
+
+.dialog__info {
+    border-radius: 12px;
+    border: 1px solid #E2E5EE;
+    padding: 20px;
+}
+
+.dialog__info:not(:last-child) {
+    margin-bottom: 15px;
+}
+
+.dialog__info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.dialog__info-green {
+    color: #348638;
+}
+
+.dialog__info-blue {
+    color: #416FE6;
+}
+
+.dialog__info-item p {
+    margin: 0;
+}
+
+.dialog__info-after {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.dialog__info-after-text {
+    color: black;
+    font-size: 16px;
+}
+
+.dialog__info-after-blue {
+    color: #416FE6;
+    font-size: 16px;
+}
+
+.dialog__info-message {
+    display: flex;
+    align-items: center;
+}
+
+.dialog__btns {
+    display: flex;
+    justify-content: end;
+}
+
+.dialog__cancel {
+    background-color: #ECEEF4;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.7);
+    padding: 8px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.dialog__apply {
+    background-color: #487BFE;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: snow;
+    padding: 8px;
+    cursor: pointer;
+}

@@ -1,0 +1,23 @@
+.categoryBtns__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.category__btn {
+    background: transparent;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.category__btn:hover,
+.category__btn.active {
+    background-color: #487BFE;
+    color: snow;
+    cursor: pointer;
+}

@@ -1,0 +1,13 @@
+.rewards__empty {
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    text-align: center;
+}
+
+.favorite__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+}

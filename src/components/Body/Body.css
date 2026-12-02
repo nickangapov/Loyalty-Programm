@@ -1,0 +1,19 @@
+.container {
+    padding: 16px 24px;
+    width: 100%;
+}
+
+.account__overview {
+    max-width: 320px;
+    width: 100%;
+}
+
+.page__info {
+    display: flex;
+    gap: 24px;
+}
+
+.main__kontent {
+    flex: 1;
+    min-width: 0;
+}

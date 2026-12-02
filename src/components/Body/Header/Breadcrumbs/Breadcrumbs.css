@@ -1,0 +1,21 @@
+.loyalty__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.breadcrumbs__link {
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    color: #767A7F;
+}

@@ -1,0 +1,152 @@
+hr {
+    border: none;
+    border-top: 1px solid #E2E3E6;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.backBtn {
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: #767A7F;
+    text-decoration: none;
+}
+
+.taskpage__block {
+    font-family: 'Golos', sans-serif;
+    padding: 40px 20px 48px 40px;
+    background-color: #fff;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.taskpage__info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.taskpage__title {
+    margin: 0;
+    font-size: 24px;
+}
+
+.taskpage__descr-title,
+.taskpage__instruction-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.taskpage__descr-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.taskpage__instructions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0;
+    padding-left: 18px;
+}
+
+.taskpage__instruction-item {
+    font-size: 16px;
+}
+
+.taskpage__conditions-list {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.taskpage__conditions-item {
+    flex: 1;
+    background-color: #F5F6F9;
+    border-radius: 20px;
+    padding: 15px 20px 20px;
+}
+
+.condition__title {
+    font-size: 18px;
+    margin: 14px 0 4px 0;
+}
+
+.condition__text {
+    margin: 0;
+    font-size: 16px;
+}
+
+.taskpage__actions-title {
+    font-size: 24px;
+}
+
+.title__green {
+    color: #348638;
+}
+
+.taskpage__actions-btns {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.taskpage__actions-backBtn {
+    display: flex;
+    justify-content: center;
+    background-color: #EDF2FF;
+    padding: 10px;
+    border-radius: 6px;
+    font-family: 'Golos', sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    color: #487BFE;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.taskpage__actions-backBtn:hover {
+    background-color: #D1DEFF;
+}
+
+.taskpage__actions-backBtn:focus {
+    background-color: #D1DEFF;
+}
+
+.taskpage__actions-backBtn:active {
+    background-color: #487BFE;
+    color: whitesmoke;
+}
+
+.taskpage__actions-confirmBtn {
+    display: flex;
+    justify-content: center;
+    background-color: #487BFE;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Golos', sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    color: snow;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.taskpage__actions-confirmBtn:hover {
+    background-color: #416FE6;
+}
+
+.taskpage__actions-confirmBtn:focus {
+    background-color: #416FE6;
+}
+
+.taskpage__actions-confirmBtn:active {
+    background-color: #3559B7;
+}

@@ -1,0 +1,93 @@
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    background-color: #F5F6F9;
+    padding: 20px;
+    max-width: 240px;
+    width: 100%;
+    /* max-height: 100vh;
+    height: 100%; */
+    position: relative;
+}
+
+.open__btn {
+    position: absolute;
+    max-width: 24px;
+    top: 20px;
+    right: 20px;
+    background-color: #ECEEF4;
+    border-radius: 4px;
+    border: none;
+    padding: 5px 8px;
+}
+
+.menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu__menu--item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu__item {
+    display: flex;
+    align-items: center;
+    max-width: 200px;
+    width: 100%;
+    text-decoration: none;
+    padding: 7px 4px 7px 12px;
+}
+
+.menu__item--selected {
+    background-color: #D1DEFF;
+    color: #064CFE;
+    text-decoration: none;
+    border-radius: 9px;
+}
+
+.menu__item--selected .menu__link {
+    color: #064CFE;
+}
+
+.menu__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    color: #0C151D;
+}
+
+.menu__point {
+    margin-right: auto;
+}
+
+.aside__profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+h4 {
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    margin: 0;
+    margin-bottom: 4px;
+}
+
+var {
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    color: #767A7F;
+}

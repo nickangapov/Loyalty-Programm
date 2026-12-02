@@ -1,0 +1,107 @@
+.applications__tab {
+    display: flex;
+    align-items: center;
+}
+
+.application__filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #D1DEFF;
+    background: #E5EDFF;
+    margin-right: 28px;
+    cursor: pointer;
+}
+
+.application__btn {
+    background: transparent;
+    border-radius: 8px;
+    border: none;
+    padding: 8px 16px;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    transition: 0.15s ease;
+    cursor: pointer;
+}
+
+.application__btn:not(:last-child) {
+    margin-right: 8px;
+}
+
+.application__btn:hover,
+.application__btn.active {
+    background-color: #487BFE;
+    color: snow;
+}
+
+.applications__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+    padding: 0;
+    font-family: 'Golos', sans-serif;
+}
+
+.applications__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.application__name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.application__text {
+    margin: 0;
+    font-size: 14px;
+}
+
+.application__time {
+    display: flex;
+    flex-direction: column;
+}
+
+.application__date {
+    margin-bottom: 4px;
+}
+
+.application__done {
+    font-size: 14px;
+}
+
+.application__status {
+    max-width: 130px;
+    width: 100%;
+    margin-right: 15px;
+    background: #E1EDE1;
+    padding: 4px;
+    border-radius: 4px;
+    text-align: center;
+    color: #348638;
+}
+
+.status__done {
+    background-color: #E4EBFF;
+    color: #1657FE;
+}
+
+.status__planned {
+    background-color: #FCF0CF;
+    color: #D0A130;
+}
+
+.no__applications {
+    font-family: 'Golos', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}

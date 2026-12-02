@@ -1,0 +1,82 @@
+.taskdialog__block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.taskdialog__kontent {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    position: relative;
+    background-color: #fff;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 295px;
+    height: 100%;
+    padding: 25px;
+}
+
+.taskpage__close {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}
+
+.taskblock__descr {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.taskdialog__title {
+    margin: 0;
+    margin-bottom: 8px;
+}
+
+.taskdialog__text {
+    margin: 0;
+}
+
+.hr {
+    border: none;
+    border-top: 1px solid #E2E3E6;
+    margin-top: 22px;
+    margin-bottom: 22px;
+}
+
+.taskdialog__btns {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+.taskdialog__closeBtn {
+    background-color: #ECEEF4;
+    border-radius: 8px;
+    border: none;
+    padding: 8px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.taskdialog__confirmBtn {
+    display: flex;
+    justify-content: center;
+    background-color: #487BFE;
+    color: ghostwhite;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    padding: 8px;
+    width: 100%;
+    cursor: pointer;
+}

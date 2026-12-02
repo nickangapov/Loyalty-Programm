@@ -1,0 +1,109 @@
+.about__block {
+    font-family: 'Golos', sans-serif;
+}
+
+.about__kontent {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.about__info {
+    font-size: 14px;
+    color: #4a7bf7;
+}
+
+.about__title {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.about__text {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: gray;
+    margin: 0;
+}
+
+.about__rules {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.about__item {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.about__header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+b {
+    font-size: 27px;
+    color: #4a7bf7;
+}
+
+strong {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.about__rule {
+    font-size: 16px;
+    color: gray;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.raida {
+    display: grid;
+    grid-template-columns: 250px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background-color: #1e2b4f;
+    padding: 25px 30px;
+    border-radius: 15px;
+}
+
+.raida__point {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.raida__name {
+    font-size: 24px;
+    color: #8da8ff;
+    text-transform: uppercase;
+    letter-spacing: 0.24rem;
+    margin: 0;
+}
+
+.raida__info {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.raida__text {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    max-width: 250px;
+    width: 100%;
+}
+
+.raida__link {
+    font-weight: 300;
+    color: snow;
+}

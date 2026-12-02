@@ -1,0 +1,31 @@
+.balance__error-block {
+    width: 100%;
+}
+
+.balance__error-message {
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    margin: 0;
+    margin-bottom: 14px;
+}
+
+.balance__error-btn {
+    background-color: #487BFE;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Golos', sans-serif;
+    font-size: 14px;
+    color: ghostwhite;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.balance__error-btn:hover {
+    background-color: #416FE6;
+}
+
+.balance__error-btn:active {
+    background-color: #3559B7;
+}
