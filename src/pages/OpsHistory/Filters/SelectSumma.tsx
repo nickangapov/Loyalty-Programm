@@ -5,7 +5,11 @@ interface SelectSummaProps {
 
 export function SelectSumma({ summa, setSumma }: SelectSummaProps) {
     return (
-        <select value={summa} onChange={(e) => setSumma(e.target.value)} className="select">
+        <select
+            value={summa} 
+            onChange={(e) => setSumma(e.target.value)} 
+            className="select" 
+            aria-label="summa">
             <option value="all">Любая сумма</option>
             <option value="upTo500">До 500 баллов</option>
             <option value="501to3000">От 501 до 3000 баллов</option>

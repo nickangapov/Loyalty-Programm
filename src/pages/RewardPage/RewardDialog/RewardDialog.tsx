@@ -3,7 +3,6 @@ import { mockRewards } from '../../../api/rewards';
 import { useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import { Context } from '../../../Context/Context';
-import Minus from '../../../assets/ikons/minus.svg';
 
 type DialogProps = {
     dialog: boolean,
@@ -71,7 +70,7 @@ export function RewardDialog({ setDialog, setSuccessDialog }: DialogProps) {
             <div className="dialog__kontent">
                 <div className="dialog__header">
                     <h2 className="dialog__title">Подтверждение покупки</h2>
-                    <button onClick={() => setDialog(false)} className="dialog__close">
+                    <button onClick={() => setDialog(false)} className="dialog__close" aria-label='Закрыть диалог'>
                         <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M0.500001 0.5L7.25 7.25M7.25 7.25L0.5 14M7.25 7.25L14 14M7.25 7.25L14 0.500001" stroke="#0C151D" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>

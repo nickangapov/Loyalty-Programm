@@ -8,6 +8,7 @@ type SuccessDialogProps = {
 }
 
 export function SuccessDialog({ setSuccessDialog }: SuccessDialogProps) {
+    console.log('Текущий путь:', location.pathname);
     return (
         <div className="success__dialog">
             <div className="success__dialog-kontent">
@@ -23,7 +24,11 @@ export function SuccessDialog({ setSuccessDialog }: SuccessDialogProps) {
                         <b className="dialog__reward"> «История заявок».</b></p>
                 </div>
                 <div className="success__dialog-btn">
-                    <Link to={'/applications'} className="reward__btn success__btn">Перейти к истории заявок</Link>
+                    <Link 
+                        to={"/loyalty/applications"} 
+                        className="reward__btn success__btn">
+                        Перейти к истории заявок
+                    </Link>
                 </div>
             </div>
         </div>

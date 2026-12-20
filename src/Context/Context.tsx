@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect,type ReactNode } from "react";
+import React, { createContext, useState, useEffect, type ReactNode } from "react";
 import { getRewards } from '../api/rewards';
 import { mockUser } from "../data/mockUser";
 import type { Reward } from "../types/reward";
@@ -20,19 +20,6 @@ interface Operation {
     balls: number,
 }
 
-// interface TaskProps {
-//     id: number,
-//     title: string,
-//     date: number,
-//     dateValue: string,
-//     isDone: string,
-//     status: string,
-//     descr: string,
-//     bonus: number,
-//     time: number,
-//     balls: number
-// }
-
 interface TaskProps {
     id: number;
     title: string;
@@ -52,6 +39,21 @@ export interface OperationHistory {
 export interface CartItem {
     id: number,
     quantity: number
+}
+
+export interface User {
+    id: number,
+    name: string,
+    email: string
+}
+
+export interface UserData {
+    balance: number,
+    cart: CartItem[],
+    favorite: number[],
+    applications: Application[],
+    operations: Operation[],
+    history: OperationHistory[]
 }
 
 type ProviderProps = {
@@ -83,11 +85,16 @@ type ContextType = {
     setLoading: React.Dispatch<React.SetStateAction<boolean>>,
     error: boolean,
     setError: React.Dispatch<React.SetStateAction<boolean>>,
+    user: typeof mockUser,
+    setUser: React.Dispatch<React.SetStateAction<typeof mockUser>>,
+    isAuthenticated: boolean,
+    setIsAuthenticated: React.Dispatch<React.SetStateAction<boolean>>,
     handleAdd: (id: number) => void,
     handleFavorite: (id: number) => void,
     removeFromCart: (id: number) => void,
     removeFromFavorite: (id: number) => void,
-    getData: () => Promise<void>
+    getData: () => Promise<void>,
+    loadUserData: (id: number) => void
 }
 
 export const Context = createContext<ContextType>({
@@ -115,11 +122,16 @@ export const Context = createContext<ContextType>({
     setLoading: () => {},
     error: false,
     setError: () => {},
+    user: mockUser,
+    setUser: () => {},
+    isAuthenticated: false,
+    setIsAuthenticated: () => {},
     handleAdd: () => {},
     handleFavorite: () => {},
     removeFromCart: () => {},
     removeFromFavorite: () => {},
-    getData: async () => {}
+    getData: async () => {},
+    loadUserData: () => {}
 });
 
 export function ContextProvider({ children }: ProviderProps) {
@@ -184,6 +196,23 @@ export function ContextProvider({ children }: ProviderProps) {
     const [katalog, setKatalog] = useState<Reward[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
+    const [user, setUser] = useState<typeof mockUser>(() => {
+        try {
+            const savedUser = localStorage.getItem('user');
+            return savedUser ? JSON.parse(savedUser) : mockUser;
+        } catch (error) {
+            return mockUser;
+        }
+    })
+
+    const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+        try {
+            const isAuthorized = localStorage.getItem('isAuthenticated');
+            return isAuthorized ? JSON.parse(isAuthorized) : false
+        } catch (error) {
+            return false
+        }
+    })
 
     const handleAdd = (id: number) => {
         setCart(prev => {
@@ -217,6 +246,27 @@ export function ContextProvider({ children }: ProviderProps) {
 
     const removeFromFavorite = (id: number) => {
         setFavorite(prev => prev.filter(item => item !== id));
+    }
+
+    const loadUserData = (id: number) => {
+        const savedData = localStorage.getItem(`userData_${id}`);
+
+        if (savedData) {
+            const data: UserData = JSON.parse(savedData);
+            setBalance(data.balance);
+            setCart(data.cart);
+            setFavorite(data.favorite);
+            setApplications(data.applications);
+            setOperations(data.operations);
+            setHistory(data.history)
+        } else {
+            setBalance(30000);
+            setCart([]);
+            setFavorite([]);
+            setApplications([]);
+            setOperations([]);
+            setHistory([]);
+        }
     }
 
     // Получаем список наград
@@ -263,6 +313,29 @@ export function ContextProvider({ children }: ProviderProps) {
         localStorage.setItem('favorite', JSON.stringify(favorite))
     }, [favorite]);
 
+    useEffect(() => {
+        localStorage.setItem('user', JSON.stringify(user))
+    }, [user]);
+
+    useEffect(() => {
+        localStorage.setItem('isAuthenticated', JSON.stringify(isAuthenticated))
+    }, [isAuthenticated]);
+
+    useEffect(() => {
+        if (!isAuthenticated) return;
+
+        const userData: UserData = {
+            balance,
+            cart,
+            favorite,
+            applications,
+            operations,
+            history
+        }
+
+        localStorage.setItem(`userData_${user.id}`, JSON.stringify(userData));
+    }, [user.id, balance, cart, favorite, applications, operations, history])
+
     return (
         <Context.Provider 
             value={{ 
@@ -290,11 +363,16 @@ export function ContextProvider({ children }: ProviderProps) {
                 setLoading,
                 error,
                 setError,
+                user,
+                setUser,
+                isAuthenticated,
+                setIsAuthenticated,
                 handleAdd,
                 handleFavorite,
                 removeFromCart,
                 removeFromFavorite,
-                getData
+                getData,
+                loadUserData
             }}>
             { children }
         </Context.Provider>

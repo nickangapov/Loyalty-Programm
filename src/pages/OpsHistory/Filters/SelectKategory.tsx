@@ -3,9 +3,13 @@ interface SelectKategoryProps {
     setCategory: React.Dispatch<React.SetStateAction<string>>
 }
 
-export function SelectKategory({ setCategory }: SelectKategoryProps) {
+export function SelectKategory({ category, setCategory }: SelectKategoryProps) {
     return (
-        <select onChange={(e) => setCategory(e.target.value)} className="select" name="operation__category">
+        <select 
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="select" name="operation__category"
+            aria-label="category">
             <option value="all">Все категории</option>
             <option value="accrual">Начисления</option>
             <option value="debit">Списания</option>

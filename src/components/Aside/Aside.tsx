@@ -1,10 +1,19 @@
-import { mockUser } from '../../data/mockUser';
 import './Aside.css'
 import Sigma from '../../assets/logo/logo.svg';
 import Avatar from '../../assets/user/avatar.png';
 import { Link } from 'react-router-dom';
+import { useContext, useState } from 'react';
+import { Context } from '../../Context/Context';
+import { UserProfile } from './UserProfile';
 
 export function Aside() {
+    const { user } = useContext(Context);
+    const [profile, setProfile] = useState(false);
+
+    const handleProfile = () => {
+        setProfile(prev => !prev)
+    }
+
     return (
         <aside>
             <button className='open__btn'>
@@ -35,7 +44,7 @@ export function Aside() {
                                 </svg>
                                 <span className="menu__point">Аналитика</span>
                             </div>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg className='aside__arrow' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8.625 5.25L15.375 12L8.625 18.75" stroke="#767A7F" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </a>
@@ -96,7 +105,7 @@ export function Aside() {
                                 </svg>
                                 <span className="menu__point">Опросы</span>
                             </div>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg className='aside__arrow' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8.625 5.25L15.375 12L8.625 18.75" stroke="#767A7F" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </a>
@@ -109,7 +118,7 @@ export function Aside() {
                                 </svg>
                                 <span className="menu__point">Поиск</span>
                             </div>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg className='aside__arrow' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M8.625 5.25L15.375 12L8.625 18.75" stroke="#767A7F" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </a>
@@ -152,17 +161,20 @@ export function Aside() {
                     </li>
                 </ul>
             </div>
-            <div className="aside__profile">
-                <div className="aside__avatar">
-                    <img src={Avatar} alt="User foto" />
+            <div className="aside__profile-wrapper">
+                <div className="aside__profile" onClick={handleProfile}>
+                    <div className="aside__avatar">
+                        <img src={Avatar} alt="User foto" />
+                    </div>
+                    <div className="aside__userinfo">
+                        <h4>{user.name}</h4>
+                        <var>{user.email}</var>
+                    </div>
+                    <svg className='aside__profile-arrow' width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8.625 5.25L15.375 12L8.625 18.75" stroke="#4A5665" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </div>
-                <div className="aside__userinfo">
-                    <h4>{mockUser.name}</h4>
-                    <var>{mockUser.email}</var>
-                </div>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8.625 5.25L15.375 12L8.625 18.75" stroke="#4A5665" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                {profile && <UserProfile onClose={() => setProfile(false)} />}
             </div>
         </aside>
     )

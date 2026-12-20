@@ -9,6 +9,8 @@ export function FilterBtns({ sort, setSort }: FilterBtnProps) {
     function handleSortAsc() {
         if (sort === "asc") {
             setSort("default")
+        } else if (sort === "desc") {
+            setSort("asc")
         } else {
             setSort("asc")
         }

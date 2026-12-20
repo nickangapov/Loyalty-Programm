@@ -72,7 +72,7 @@ export function TaskPageDialog() {
     return (
         <div className="taskdialog__block">
             <div className="taskdialog__kontent">
-                <button onClick={handleClose} className='dialog__close taskpage__close'>
+                <button aria-label='Закрыть окно' onClick={handleClose} className='dialog__close taskpage__close'>
                     <img src={Close} />
                 </button>
                 <img src={Ikon} width={46} height={46} />

@@ -72,10 +72,28 @@ aside {
     margin-right: auto;
 }
 
+.aside__profile-wrapper {
+    position: relative;
+}
+
 .aside__profile {
     display: flex;
     align-items: center;
     gap: 12px;
+    position: absolute;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.38s ease;
+}
+
+.aside__profile:hover,
+.aside__profile:focus {
+    background-color: #dbdbdb;
+}
+
+.aside__profile:active {
+    background-color: #bfbfbf;
 }
 
 h4 {
@@ -86,8 +104,16 @@ h4 {
 }
 
 var {
+    overflow: hidden;
+    min-width: 0;
     font-family: 'Golos', sans-serif;
     font-size: 14px;
     font-style: normal;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: #767A7F;
+}
+
+.aside__profile-arrow {
+    align-self: flex-start;
 }

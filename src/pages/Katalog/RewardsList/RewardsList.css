@@ -69,10 +69,21 @@
     max-width: 254px;
 }
 
-.reward__favorite {
+.favorite__btn {
     position: absolute;
     top: 20px;
     right: 20px;
+    width: 25px;
+    height: 23px;
+    border-radius: 90%;
+    background: transparent;
+    border: none;
+}
+
+.reward__favorite {
+    position: absolute;
+    top: -1px;
+    right: -2px;
     width: 25px;
     height: 23px;
     color: #487BFE;
@@ -81,8 +92,8 @@
 
 .reward__favorite--active {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: -1px;
+    right: -2px;
     width: 25px;
     height: 23px;
     color: #487BFE;
@@ -127,6 +138,7 @@
     width: 100%;
     object-fit: cover;
     margin-bottom: 9px;
+    user-select: none;
 }
 
 .reward__price {

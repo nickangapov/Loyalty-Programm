@@ -6,10 +6,10 @@ import { Link } from 'react-router-dom';
 import { Context } from '../../../Context/Context';
 
 export function Balance() {
-    const [user, setUser] = useState<typeof mockUser>();
+    const [, setUser] = useState<typeof mockUser>();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
-    const { balance, setBalance } = useContext(Context);
+    const { balance } = useContext(Context);
 
     async function getUser() {
         try {

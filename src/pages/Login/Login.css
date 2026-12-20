@@ -1,0 +1,86 @@
+.login__page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #F5F6F9;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    background: white;
+    padding: 55px 80px;
+    border-radius: 25px;
+    max-width: 570px;
+    width: 100%;
+}
+
+legend {
+    font-family: 'Golos', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.form__input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+label {
+    font-family: 'Golos', sans-serif;
+    font-size: 13px;
+}
+
+input {
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    padding: 0 8px 0 15px;
+    border-radius: 8px;
+    border: 1px solid black;
+    background: #F5F8FF;
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+}
+
+input:required:invalid {
+    border: 1px solid tomato;
+}
+
+input::placeholder {
+    color: #8A8A8A;
+}
+
+.form__btn {
+    background-color: #487BFE;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    max-width: 220px;
+    width: 100%;
+    font-family: 'Golos', sans-serif;
+    font-size: 16px;
+    color: ghostwhite;
+    cursor: pointer;
+    transition: all 0.34s ease;
+}
+
+.form__btn:hover,
+.form__btn:focus {
+    background-color: #416FE6;
+}
+
+.form__btn:active {
+    background-color: #3559B7;
+}
+
+.form__btn:disabled {
+    background-color: #A9B6D7;
+    cursor: not-allowed;
+}

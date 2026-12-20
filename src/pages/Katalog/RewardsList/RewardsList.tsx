@@ -3,7 +3,6 @@ import type { Reward } from '../../../types/reward';
 import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { Context } from '../../../Context/Context';
-import { Cart } from '../Cart/Cart';
 
 type RewardsProps = {
     category: string,
@@ -13,7 +12,7 @@ type RewardsProps = {
 }
 
 export function RewardsList({ category, rewards, sort, search }: RewardsProps) {
-    const { cart, favorite, handleAdd, handleFavorite, removeFromCart, removeFromFavorite } = useContext(Context)
+    const { cart, favorite, handleAdd, handleFavorite, removeFromCart } = useContext(Context);
 
     // Фильтруем список наград по категориям
     function filteredRewards() {
@@ -53,19 +52,25 @@ export function RewardsList({ category, rewards, sort, search }: RewardsProps) {
                 <h2 className="rewards__title">Найдено: {total} наград</h2>
             </div>
             {/* Если награды не найдены, показываем сообщение, если найдены – выводим карточки наград */}
-            {filtered.length === 0 ? (
+            {searchRewards.length === 0 ? (
                 <p className='notfound'>Ничего не найдено ☹️</p>
             ) : (
                 <ul className='rewards__list'>
                     {searchRewards.map((item) =>
                         <li className='rewards__item' key={item.id}>
                             <span className="reward__availability">{item.availability}</span>
-                            <svg 
-                                onClick={() => handleFavorite(item.id)} 
-                                className={favorite.includes(item.id) ? 'reward__favorite--active' : 'reward__favorite'}
-                                viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20.7982 2.57857C18.6958 0.473809 15.2871 0.473809 13.1846 2.57857L11.6875 4.07738L10.1904 2.57857C8.08793 0.473811 4.67924 0.47381 2.57682 2.57857C0.474395 4.68334 0.474395 8.09583 2.57682 10.2006L11.6875 20.0848L20.7982 10.2006C22.9006 8.09583 22.9006 4.68334 20.7982 2.57857Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
+                            <button 
+                                className='favorite__btn' 
+                                onClick={() => handleFavorite(item.id)}
+                                aria-label='Добавить в избранное'
+                            >
+                                <svg 
+                                    className={favorite.includes(item.id) ? 'reward__favorite--active' : 'reward__favorite'}
+                                    viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path d="M20.7982 2.57857C18.6958 0.473809 15.2871 0.473809 13.1846 2.57857L11.6875 4.07738L10.1904 2.57857C8.08793 0.473811 4.67924 0.47381 2.57682 2.57857C0.474395 4.68334 0.474395 8.09583 2.57682 10.2006L11.6875 20.0848L20.7982 10.2006C22.9006 8.09583 22.9006 4.68334 20.7982 2.57857Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
                             <Link className='reward__link' to={`/loyalty/rewards/${item.id}`}>
                                 <img src={item.image} alt={item.title} />
                                 <h3 className="reward__name">{item.title}</h3>
@@ -96,85 +101,3 @@ export function RewardsList({ category, rewards, sort, search }: RewardsProps) {
         </div>
     )
 }
-
-// const handleAdd = useCallback((product) => {
-//     setCart(prevCart => {
-//         const existingP = prevCart.find((item) => item.id === product.id);
-//         // Если товар уже есть, увеличиваем его количество.
-//         if (existingP) {
-//           // Создаем новый массив, не изменяя исходный cart.
-//           const newCart = prevCart.map((item) => {
-//             // Для нужного товара создаем копию и увеличиваем quantity.
-//             if (item.id === product.id) {
-//               return {
-//                 ...item,
-//                 quantity: item.quantity + 1
-//               };
-//             } else {
-//               // Остальные товары оставляем без изменений.
-//               return item;
-//             }
-//           });
-//           // Обновляем состояние корзины.
-//           return newCart;
-//         } else {
-//           // Если товара нет, создаем его копию с quantity = 1.
-//           const cartProduct = {
-//             ...product,
-//             quantity: 1
-//           };
-//           // Добавляем новый товар в корзину.
-//           return [...prevCart, cartProduct];
-//         }
-//     })
-// }, [])
-
-// const handleMinus = useCallback((product) => {
-//     setCart(prevCart => {
-//       /* Находим нужный товар в корзине и если его нет, ничего не делаем.
-//         Если товар есть, то есть его количество > 1 – возвращаем новый массив 
-//         на основе старого со свойством количества, уменьшенного на единицу. */
-//       const existingP = prevCart.find((item) => item.id === product.id);
-//       if (!existingP) return prevCart;
-//       if (existingP.quantity > 1) {
-//         const newCart = prevCart.map((item) => {
-//           if (item.id === product.id) {
-//             return {
-//               ...item,
-//               quantity: item.quantity - 1
-//             }
-//           } else {
-//             return item;
-//           }
-//         });
-//         // Обновляем состояние cart, записав в setCart новую переменную
-//         return newCart;
-//       } else {
-//         // Иначе оставляем только те товары, id которых не совпадает c id удаляемого товара
-//         const newCart = prevCart.filter((item) => item.id !== product.id);
-//         return newCart;
-//       }
-//     })
-// }, []);
-
-// const handleDelete = useCallback((id) => {
-//   setCart(prevCart => {
-//     return prevCart.filter((item) => item.id !== id)
-//   });
-// }, [])
-
-// /* Добавление/удаление товара из избранного. Если id товара совпадает
-//   с id товара из массива товаров, то удаляем товар из массива путем
-//   фильтрации старого массива, иначе добавляем в массив новый товар */
-// const handleToggle = useCallback((product) => {
-//   setFavorite(prevFav => {
-//     const existingF = prevFav.find((item) => item.id === product.id);
-//     if (existingF) {
-//       const newFav = prevFav.filter((item) => item.id !== product.id);
-//       return newFav;
-//     } else {
-//       const newItem = [...prevFav, product];
-//       return newItem;
-//     }
-//   })
-// }, [])

@@ -4,7 +4,7 @@ import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 
 export function Cart() {
-    const { cart, katalog, handleFavorite, handleAdd, removeFromCart } = useContext(Context);
+    const { cart, katalog, favorite, handleFavorite, handleAdd, removeFromCart } = useContext(Context);
     const cartRewards = katalog.filter(item => cart.some(cartItem => cartItem.id === item.id));
 
     const totalPrice = cart.reduce((total, cartItem) => {
@@ -28,9 +28,18 @@ export function Cart() {
                         {cartRewards.map((item) => (
                             <li className='rewards__item' key={item.id}>
                                 <span className="reward__availability">{item.availability}</span>
-                                <svg onClick={() => handleFavorite(item.id)} className='reward__favorite' viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M20.7982 2.57857C18.6958 0.473809 15.2871 0.473809 13.1846 2.57857L11.6875 4.07738L10.1904 2.57857C8.08793 0.473811 4.67924 0.47381 2.57682 2.57857C0.474395 4.68334 0.474395 8.09583 2.57682 10.2006L11.6875 20.0848L20.7982 10.2006C22.9006 8.09583 22.9006 4.68334 20.7982 2.57857Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                                <button 
+                                    className='favorite__btn' 
+                                    onClick={() => handleFavorite(item.id)}
+                                    aria-label='Добавить в избранное'
+                                >
+                                    <svg 
+                                        className={favorite.includes(item.id) ? 'reward__favorite--active' : 'reward__favorite'}
+                                        viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path d="M20.7982 2.57857C18.6958 0.473809 15.2871 0.473809 13.1846 2.57857L11.6875 4.07738L10.1904 2.57857C8.08793 0.473811 4.67924 0.47381 2.57682 2.57857C0.474395 4.68334 0.474395 8.09583 2.57682 10.2006L11.6875 20.0848L20.7982 10.2006C22.9006 8.09583 22.9006 4.68334 20.7982 2.57857Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
                                 <Link className='reward__link' to={`/loyalty/rewards/${item.id}`}>
                                     <img src={item.image} alt={item.title} />
                                     <h3 className="reward__name">{item.title}</h3>

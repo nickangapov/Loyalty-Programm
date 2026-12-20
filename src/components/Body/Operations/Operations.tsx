@@ -6,7 +6,7 @@ import { Context } from "../../../Context/Context";
 import { Link } from "react-router-dom";
 
 export function Operations() {
-    const [operation, setOperation] = useState<typeof mockOperations>([])
+    const [, setOperation] = useState<typeof mockOperations>([])
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
     const { operations } = useContext(Context);

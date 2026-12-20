@@ -1,5 +1,5 @@
 import { useState, useEffect, useContext } from "react";
-import { applications, getApplications } from "../../api/applications";
+import { getApplications } from "../../api/applications";
 import './Applications.css'
 import { ApplicationError } from "./ApplicationError";
 import { Context } from "../../Context/Context";
@@ -7,7 +7,7 @@ import { Context } from "../../Context/Context";
 export function Applications() {
     const [status, setStatus] = useState("all");
     const [sortDate, setSortDate] = useState("default");
-    const [application, setApplication] = useState<typeof applications>([]);
+    const [, setApplication] = useState<typeof applications>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
     const { applications } = useContext(Context);
@@ -17,7 +17,11 @@ export function Applications() {
             setLoading(true);
             setError(false);
             const data = await getApplications();
-            setApplication(applications)
+            const formattedData = data.map(item => ({
+                ...item,
+                date: new Date(item.date).getTime()
+            }));
+            setApplication(formattedData)
         }
         catch(err) {
             setError(true);

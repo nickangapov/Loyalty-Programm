@@ -22,13 +22,7 @@ export function Tasks() {
     const [taskList, setTaskList] = useState<TaskProps[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
-    const { balance, 
-            setBalance,
-            setOperations,
-            setApplications,
-            dialog,
-            setDialog,
-            success, } = useContext(Context);
+    const { dialog, success } = useContext(Context);
 
     async function getTask() {
         try {
@@ -43,29 +37,6 @@ export function Tasks() {
         finally {
             setLoading(false);
         }
-    }
-
-    function handleDo(item: TaskProps) {
-        if (item === undefined) {
-            return;
-        }
-        setDialog(true);
-        setBalance(balance + item.bonus);
-        setApplications(prev => [{
-            id: Date.now(),
-            title: item.title,
-            descr: "Заявка на получение награды передана в платфopму",
-            date: Date.now(),
-            dateValue: new Date().toISOString(),
-            isDone: "Создана",
-            status: "Активна"
-        }, ...prev])
-        setOperations(prev => [{
-            id: Date.now(),
-            title: item.title,
-            time: Date.now(),
-            balls: item.bonus
-        }, ...prev]);
     }
 
     useEffect(() => {

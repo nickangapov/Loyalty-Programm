@@ -7,7 +7,7 @@ import Plus from '../../assets/ikons/plus.svg';
 import Minus from '../../assets/ikons/minus.svg';
 import { useContext, useState } from 'react';
 import { Context, type OperationHistory } from '../../Context/Context';
-import { Link, NavLink, useFetcher, useParams } from 'react-router-dom';
+import { Link, NavLink, useParams } from 'react-router-dom';
 import Warning from '../../assets/ikons/!.svg'
 
 export function OpsHistory() {

@@ -78,11 +78,16 @@ export function TaskPage() {
                         </span>
                 </h2>
                 <div className="taskpage__actions-btns">
-                    <Link to={`/tasks`} className="taskpage__actions-backBtn">Вернуться обратно</Link>
-                    <button onClick={() => {
-                        setSelectedTask(task);
-                        setDialog(true);
-                    }} className="taskpage__actions-confirmBtn">Участвовать</button>
+                    <Link to={`/loyalty/tasks`} className="taskpage__actions-backBtn">Вернуться обратно</Link>
+                    <button 
+                        onClick={() => {
+                            setSelectedTask(task);
+                            setDialog(true);
+                        }} 
+                        className="taskpage__actions-confirmBtn"
+                    >
+                        Участвовать
+                    </button>
                 </div>
                 {/* Показываем диалог подтверждения или сообщение об успехе */}
                 {dialog && <TaskPageDialog />}

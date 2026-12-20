@@ -21,7 +21,7 @@ export function TaskPageSuccess() {
                         Ваша заявка на участие в задании успешно оформлена!
                     </p>
                 </div>
-                <Link to={'/applications'} className='taskdialog__confirmBtn'>Перейти к истории активностей</Link>
+                <Link to="/loyalty/applications" className='taskdialog__confirmBtn'>Перейти к истории активностей</Link>
             </div>
         </div>
     )

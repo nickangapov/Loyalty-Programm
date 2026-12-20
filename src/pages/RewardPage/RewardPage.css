@@ -5,6 +5,7 @@
 }
 
 .reward__page-characteristics {
+    position: relative;
     display: flex;
     gap: 36px;
     padding: 36px;
@@ -98,4 +99,42 @@
 .cart__btns {
     display: flex;
     gap: 20px;
+}
+
+.rewards__btn {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+}
+
+.reward-page__favorite-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 25px;
+    height: 23px;
+    border-radius: 90%;
+    background: transparent;
+    border: none;
+}
+
+.reward-page__favorite {
+    position: absolute;
+    top: -1px;
+    right: -2px;
+    width: 25px;
+    height: 23px;
+    color: #487BFE;
+    cursor: pointer;
+}
+
+.reward-page__favorite--active {
+    position: absolute;
+    top: -1px;
+    right: -2px;
+    width: 25px;
+    height: 23px;
+    color: #487BFE;
+    fill: var(--blue-main);
+    cursor: pointer;
 }

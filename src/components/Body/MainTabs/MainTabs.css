@@ -32,7 +32,7 @@
 
 .tab__btn--icon {
     position: relative;
-    flex: 0 0 64px;
+    flex: 0 0 50px;
 }
 
 .tab__btn--icon.active {
@@ -44,7 +44,7 @@
 .cart__length {
     position: absolute;
     top: 1px;
-    right: 15px;
+    right: 7px;
     font-family: 'Golos', sans-serif;
     font-size: 11px;
     color: black;
